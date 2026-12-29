@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Meet Akki</title>
+<meta name="description" content="Meet Akki, the friendly chatbot for Akkhara Delivery. Watch him wake up, see his film and say hello.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://bhonemyatkyawthu101.github.io/akki-chatbot/meet/">
+<meta property="og:type" content="website"><meta property="og:title" content="Meet Akki"><meta property="og:description" content="The friendly chatbot for Akkhara Delivery. Scroll to wake him up, watch his film and say hello."><meta property="og:url" content="https://bhonemyatkyawthu101.github.io/akki-chatbot/meet/"><meta property="og:image" content="https://bhonemyatkyawthu101.github.io/akki-chatbot/meet/img/share.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="840"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07031a"><link rel="icon" type="image/webp" href="chat/img/avatar.webp">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07031a;--ink:#f4f0ff;--soft:#b9aee6;--yel:#ffd43b;--vio:#6f4dff;--g:max(5.5vw,20px)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;line-height:1.02;letter-spacing:-.025em}p{color:var(--soft);max-width:44ch}img,video{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:26px;background:var(--yel);color:#1b0f45;font-weight:600;text-decoration:none;white-space:nowrap}.go.b{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #7d6bd0}.go svg{width:16px;height:16px;fill:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:0 clamp(16px,3vw,44px);padding:14px var(--g);font-size:16px}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{color:var(--yel)}nav .w{margin-right:auto;font-size:23px;font-weight:600;letter-spacing:-.01em}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#07031ae6,#07031a00);height:120px;pointer-events:none}
+#story{height:640vh;position:relative}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#04020f}
+#c{position:absolute;inset:0;width:100%;height:100%}
+#dots{position:absolute;left:calc(var(--g)*.36);top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:3}#dots button{width:28px;height:22px;padding:0;display:flex;align-items:center}#dots button::before{content:"";width:7px;height:2px;border-radius:2px;background:#8f80cc;transition:width .35s,background .35s}#dots [aria-current=true]::before{width:26px;background:var(--yel)}
+.beat{position:absolute;z-index:2;left:var(--g);visibility:hidden}.beat .l{display:inline-block;will-change:transform}.beat .wd{display:inline-block;white-space:nowrap}
+#b0{bottom:12vh;visibility:visible}#b0 h1{font-size:clamp(48px,min(11.4vw,25vh),190px);line-height:.86;letter-spacing:-.045em;font-weight:500}#b0 p{margin:26px 0 24px;font-size:clamp(17px,1.45vw,21px);max-width:30ch}
+#b1{top:50%;translate:0 -50%;width:min(40vw,470px);display:grid;gap:clamp(20px,4vh,40px)}#b1 h2{font-size:clamp(26px,2.7vw,40px);line-height:1.12}#b1 p{margin-top:8px}
+#b2{bottom:14vh;width:29vw}#b2 h2{font-size:clamp(30px,min(5.2vw,14vh),96px)}#b2 .two{display:grid;gap:14px;margin-top:26px;max-width:min(27vw,380px)}
+#b3{top:50%;translate:0 -50%;width:min(46vw,640px)}#b3 h2{font-size:clamp(38px,min(7.6vw,19vh),120px)}#b3 p{margin:24px 0 28px;font-size:clamp(17px,1.45vw,21px)}
+#cue{position:absolute;right:var(--g);bottom:12vh;z-index:2;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:12px}#cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--yel) 50%,#0000 50%) 0 0/100% 200%;animation:cue 1.9s infinite}@keyframes cue{from{background-position:0 100%}to{background-position:0 -100%}}
+#load{position:absolute;inset:auto 0 0;height:3px;background:var(--vio);transform-origin:0 0;transform:scaleX(0);transition:transform .3s,opacity .6s;z-index:4}
+@media(max-aspect-ratio:3/2){#stage::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(#07031a00,#07031ae6 40%,#07031a 62%)}#dots,#cue{display:none}
+.beat{right:var(--g);width:auto!important;top:auto!important;translate:none!important;bottom:clamp(22px,6vh,64px)!important}#b0 h1{font-size:clamp(56px,min(21vw,17vh),170px)}#b0 p{margin:14px 0 18px;max-width:none}#b0 h1 br{display:none}
+#b1{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(20px,3vw,44px)}#b1 h2{font-size:clamp(22px,2.6vw,34px)}#b1 p{margin-top:6px;font-size:16px;line-height:1.45}
+#b2 h2,#b3 h2{font-size:clamp(42px,min(13vw,12vh),110px)}#b2 .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;margin-top:16px;max-width:760px}#b3 p{margin:12px 0 18px}}
+@media(max-width:700px) and (max-aspect-ratio:3/2){nav a:nth-of-type(2){display:none}#b1,#b2 .two{grid-template-columns:minmax(0,1fr)}#b1 h2{font-size:clamp(22px,6vw,32px)}#b1 p{margin-top:2px}}
+@media(max-height:520px) and (min-aspect-ratio:3/2){.beat{bottom:7vh!important}#b0 h1{font-size:22vh}#b0 p,#b3 p{margin:8px 0 12px;max-width:27vw;font-size:16px;line-height:1.4}#b1{top:54%;gap:10px}#b1 h2{font-size:20px}#b1 p{font-size:15px;margin-top:0;line-height:1.4}#b2 .two{margin-top:12px;gap:6px}#b2 p{font-size:15px;line-height:1.4}#cue,#dots{display:none}.beat .go{min-height:44px;padding:0 18px;font-size:16px}.beat .row{flex-wrap:nowrap;gap:8px}}
+</style>
+<nav aria-label="Main"><a class="w" href="#story">Akki</a><a href="#what">What he does</a><a href="#film">Film</a><a href="#hello">Say hello</a></nav>
+<main><section id="story"><div id="stage"><canvas id="c" role="img" aria-label="Akki, a purple robot in a cap, wakes up in front of a glowing ring, turns, winks and waves"></canvas>
+<div id="dots" role="group" aria-label="Parts of the story"></div>
+<div class="beat" id="b0"><h1 data-l>Meet <br>Akki</h1><p>Your friendly chatbot, living inside the Akkhara Delivery app.</p><div class="row"><button class="go" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>Play the film</button></div></div>
+<div class="beat" id="b1"><div><h2 data-l>Answers right away</h2><p>Type in your own words. No menus to dig through.</p></div><div><h2 data-l>Finds your order</h2><p>He shows the route on a map and how long is left.</p></div><div><h2 data-l>Speaks Burmese and English</h2><p>Day or night, in the language you’re comfortable with.</p></div></div>
+<div class="beat" id="b2"><h2 data-l>Where is my order?</h2><div class="two"><p>Just ask him. He checks and answers in the chat.</p><p>If something goes wrong, he says sorry and helps you fix it.</p></div></div>
+<div class="beat" id="b3"><h2 data-l>Go on, say hello</h2><p>He’s awake now, and he’d love to meet you.</p><div class="row"><a class="go" href="#hello">Talk to Akki</a><button class="go b" data-play>Watch the film</button></div></div>
+<div id="cue" aria-hidden="true">Scroll</div><div id="load"></div><i id="what" style="position:absolute"></i></div></section>
+<style>
+#film{padding:clamp(56px,9vw,130px) var(--g) clamp(40px,6vw,90px);position:relative;background:radial-gradient(70% 46% at 50% 40%,#3a1bb3 0,#07031a 100%)}#film h2,#hello h2{font-size:clamp(38px,5.2vw,80px)}#film header{display:flex;flex-wrap:wrap;gap:14px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(22px,3vw,44px)}
+#box{position:relative;border-radius:clamp(14px,1.8vw,28px);overflow:hidden;box-shadow:0 40px 120px -30px #000,0 0 0 1px #ffffff1f}#box video{width:100%;aspect-ratio:16/9;background:#000}#play{position:absolute;inset:0;width:100%;display:grid;place-items:end center;padding-bottom:clamp(10px,2.6vw,38px)}#play .go{min-height:clamp(46px,5vw,64px);padding:0 34px;border-radius:32px;font-size:clamp(17px,1.6vw,20px);transition:transform .2s}#play:hover .go{transform:scale(1.06)}#box.on #play{display:none}
+#scenes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-top:22px}#scenes button{display:flex;flex-direction:column;padding:0;text-align:left;font-size:15px;line-height:1.25;color:var(--soft)}#scenes img{width:100%;border-radius:10px;margin-bottom:8px;outline:0 solid var(--yel);transition:outline-width .15s}#scenes button:hover,#scenes [aria-current=true]{color:var(--ink)}#scenes button:hover img,#scenes [aria-current=true] img{outline-width:3px}
+@media(max-width:1000px){#scenes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="film"><header><h2>The film</h2><p>52 seconds, with sound. Press play, or pick a scene.</p></header>
+<div id="box"><video id="v" src="film.mp4" poster="img/hero.webp" preload="none" playsinline></video><button id="play" aria-label="Play the film, 52 seconds, with sound"><span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>Play</span></button></div><div id="scenes"></div></section>
+<style>
+#hello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(40px,6vw,90px) var(--g)}#hello p{margin-top:20px;font-size:19px}#hello small{display:block;margin-top:16px;font-size:15px;color:#9a8dcc}#hello iframe{display:block;width:100%;height:min(700px,88vh);min-height:560px;border:0;border-radius:28px;background:var(--bg);color-scheme:dark}
+@media(max-width:900px){#hello{grid-template-columns:minmax(0,1fr)}#hello iframe{height:600px}}
+footer{border-top:1px solid #ffffff1f;padding:30px var(--g) 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}footer p{font-size:15px;max-width:62ch}@media(max-width:700px){footer{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hello"><div><h2>Talk to him</h2><p>Turn your sound on and tap the yellow button. He greets you in Burmese, then you can try a few questions.</p><small>This is a preview with sample replies. It can’t see real orders yet.</small></div><iframe src="chat/index.html" title="Try chatting with Akki" loading="lazy" allow="autoplay"></iframe></section></main>
+<footer><p>The app is still being made. The chats, orders and delivery times shown here are examples.</p><p>Yangon street data in the film © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Building shapes are illustrated.</p></footer>
+<script src="lenis.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- the 3D shot: 144 rendered frames. 0-23 plays on load, 24-143 follows the scroll ---------- */
+const FIRST=24,LAST=143,PACK=48,cv=$('c'),cx=cv.getContext('2d'),story=$('story');
+let set='',blobs={},bmp=new Map(),busy=new Set(),shown=-1,intro=calm?FIRST:0,t0=0,pos=FIRST,p=0,ready=false,gen=0;
+/* never stop halfway through a blink */const REST={54.5:54,55:54,55.5:54,56:54,56.5:58,57:58,57.5:58,94.5:94,95:94,95.5:94,96:94,96.5:98,97:98,97.5:98,108.5:108,109:110,109.5:110,117.5:117,118:119,118.5:119};
+const pickSet=()=>innerWidth<=innerHeight?'tall':'wide';
+const b64=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:'image/webp'})};
+async function load(){const s=pickSet();if(s===set)return;set=s;const me=++gen;bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();blobs={};shown=-1;
+ for(let k=0;k<3;k++)try{const j=await(await fetch(`frames/${s}-${k}.json`)).json();if(me!==gen)return;j.forEach((f,i)=>blobs[k*PACK+i]=b64(f));$('load').style.transform=`scaleX(${(k+1)/3})`;if(!k){ready=true;t0=t0||performance.now()+150}}catch{if(!k){intro=FIRST;$('stage').style.background='url(img/first.webp) 62% 40%/cover'}}
+ $('load').style.opacity=0;
+ /* then the in-between pictures, so slow scrolling is just as smooth */
+ if(navigator.connection&&navigator.connection.saveData)return;
+ for(let k=0;k<3;k++)try{const j=await(await fetch(`frames/${s}-mid-${k}.json`)).json();if(me!==gen)return;j.forEach((f,i)=>blobs[24.5+k*40+i]=b64(f))}catch{}}
+/* pictures come in half steps once they have loaded; decode those just ahead first */
+const NEAR=[0,.5,1,-.5,1.5,2,-1,2.5,3,3.5,4,-1.5,4.5,5,5.5,6,-2,7,8,-3];let dir=1;const near=x=>{const h=Math.round(x*2)/2;return h%1&&!blobs[h]?Math.round(x):h};
+function want(f){for(const n of NEAR){const d=n*dir;const i=f+d;if(blobs[i]&&!bmp.has(i)&&!busy.has(i)&&busy.size<8){busy.add(i);const me=gen;createImageBitmap(blobs[i]).then(b=>{busy.delete(i);if(me!==gen)return b.close();bmp.set(i,b);if(i===near(now()))shown=-1},()=>busy.delete(i))}}
+ for(const[i,b]of bmp)if(Math.abs(i-f)>11){b.close();bmp.delete(i)}}
+const now=()=>intro<FIRST?intro:pos;
+/* where Akki stands in each part of the shot, so he stays in view and the ring stays clear of the words */
+const KEY=[24,44,70,86,108,122,138,143],MID=[.49,.49,.70,.70,.68,.67,.575,.575],EDGE=[0,0,.09,.09,.03,.02,0,0],at3=(f,a)=>{if(set==='tall')return .5;if(f<=24)return a[0];let i=KEY.findIndex(k=>k>=f);if(i<1)i=1;return a[i-1]+(a[i]-a[i-1])*ease(cl((f-KEY[i-1])/(KEY[i]-KEY[i-1])))};
+function size(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;shown=-1}}
+function draw(f){want(f);let b=bmp.get(f),k=f;for(let d=.5;!b&&d<8;d+=.5){b=bmp.get(f-d)||bmp.get(f+d);k=-2}if(!b||shown===f)return;shown=k;
+ const W=cv.width,H=cv.height,stack=matchMedia('(max-aspect-ratio:3/2)').matches,s=Math.max(W/b.width,H*(stack&&set==='wide'?.8:1)/b.height),w=b.width*s,h=b.height*s;cx.imageSmoothingQuality='high';const free=W-w,left=stack?W/2-w*at3(f,MID):-w*at3(f,EDGE)*cl((1.777-W/H)/.177);if(stack&&h<H){cx.fillStyle='#07031a';cx.fillRect(0,h-1,W,H)}
+ cx.drawImage(b,cl(left,Math.min(0,free),0),stack?0:(H-h)*.4,w,h)}
+/* ---------- words float in letter by letter ---------- */
+for(const h of document.querySelectorAll('[data-l]')){const t=h.innerHTML;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' '));h.innerHTML=t.split('<br>').map(r=>r.trim().split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l">${c}</span>`).join('')}</span>`).join(' ')).join(' <br>')}
+/* each part of the story: when it comes in and when it leaves, as a share of the scroll */
+const B=[[-1,-.5,.05,.15],[.26,.40,.51,.59],[.62,.72,.80,.87],[.89,.96,2,3]].map((t,i)=>({t,el:$('b'+i),bits:[...$('b'+i).children].flatMap(e=>e.matches('div:not(.row)')?[...e.children]:[e]).map(e=>({e,l:[...e.querySelectorAll('.l')]}))}));
+function words(q){let on=0;B.forEach((b,i)=>{const[a,c,d,e]=b.t,vis=q>a&&q<e;b.el.style.visibility=vis?'visible':'hidden';if(!vis)return;if(q>=(a+c)/2)on=i;
+ let into=i?cl((q-a)/(c-a)):intro<FIRST?cl((intro-9)/15):1,out=cl((q-d)/(e-d));if(calm){into=into>.4?1:0;out=out>.6?1:0}
+ b.bits.forEach(({e:x,l},n)=>{const st=n/b.bits.length*.22;if(l.length)l.forEach((s,k)=>{const w=k/Math.max(8,l.length)*.42,u=ease(cl((into-st-w*.6)/.42)),o=ease(cl((out-w*.5)/.6));s.style.opacity=u*(1-o);s.style.transform=`translateY(${((1-u)*.75-o*.55).toFixed(3)}em) rotate(${((1-u)*9).toFixed(2)}deg)`});
+ else{const u=ease(cl((into-.25-st)/.45)),o=ease(cl(out/.7));x.style.opacity=u*(1-o);x.style.transform=`translateY(${((1-u)*28-o*36).toFixed(1)}px)`}})});
+ [...$('dots').children].forEach((x,i)=>x.setAttribute('aria-current',i===on));$('cue').style.opacity=cl(1-q*18)*(intro<FIRST?0:1)}
+const STOP=[0,.455,.76,1];$('dots').innerHTML=['Meet Akki','What he does','Where is my order?','Say hello'].map(n=>`<button aria-label="${n}"></button>`).join('');
+const span=()=>story.offsetHeight-innerHeight,glide=(y,s)=>soft?soft.scrollTo(y,{duration:s||1.6,easing:t=>t<.5?4*t*t*t:1-(2-2*t)**3/2}):scrollTo({top:y,behavior:calm?'auto':'smooth'}),to=q=>glide(story.offsetTop+q*span(),2.2);
+[...$('dots').children].forEach((b,i)=>b.onclick=()=>to(STOP[i]));document.querySelector('nav [href="#what"]').onclick=e=>{e.preventDefault();to(STOP[1])};
+/* smooth scrolling (Lenis). Touch screens keep their own, which is already smooth */
+const soft=!calm&&window.Lenis?new Lenis({lerp:.085,wheelMultiplier:.9,anchors:true}):null;
+let last=0;function tick(t){if(soft)soft.raf(t);const dt=Math.min(.05,(t-last)/1000||0);last=t;const y=scrollY-story.offsetTop;if(y<=span()+innerHeight){size();
+ if(ready&&intro<FIRST){intro=y>40?FIRST:Math.min(FIRST,Math.max(0,(t-t0)/1000*13))}
+ const q=cl(y/span());if(q!==p)dir=q>p?1:-1;p+=(q-p)*(calm?1:1-Math.exp(-dt*(soft?26:12)));if(Math.abs(q-p)<.0002)p=q;pos=FIRST+(LAST-FIRST)*cl(p/.965);if(ready){const f=near(now());draw(p===q&&f>=FIRST&&f in REST?REST[f]:f)}words(p)}requestAnimationFrame(tick)}
+load();addEventListener('resize',load);requestAnimationFrame(tick);
+/* ---------- the film ---------- */
+const v=$('v'),S=[[0,'He wakes up'],[7.5,'The landing'],[13,'He’s a chatbot'],[16.5,'Inside your app'],[23,'Where is my order?'],[27,'Over Yangon'],[34,'Quick and careful'],[39,'Day or night'],[46,'Hello!']];
+$('scenes').innerHTML=S.map(([t,n],i)=>`<button data-t="${t}" aria-label="Play from: ${n}"><img src="img/s${i}.webp" width="400" height="225" loading="lazy" alt="">${n}</button>`).join('');
+/* jump to a scene; if the server can't jump inside a video, load the whole film first */
+let whole=false;const at=t=>new Promise(r=>{const s=()=>{v.addEventListener('seeked',()=>r(Math.abs(v.currentTime-t)<1),{once:true});v.currentTime=t};v.readyState?s():v.addEventListener('loadedmetadata',s,{once:true})});
+const go=async t=>{$('box').classList.add('on');v.controls=true;const bx=$('box').getBoundingClientRect();glide(scrollY+bx.top-(innerHeight-bx.height)/2,1.2);v.play().catch(()=>{});if(t==null)return;
+ if(!await at(t)&&!whole)try{whole=true;v.pause();v.removeAttribute('src');v.load();v.src=URL.createObjectURL(await(await fetch('film.mp4',{cache:'no-store'})).blob());v.play().catch(()=>{});await at(t)}catch{whole=false}};
+$('play').onclick=()=>{go();v.focus()};for(const b of document.querySelectorAll('[data-play]'))b.onclick=()=>go(v.currentTime?0:null);
+$('scenes').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.t+.02)};
+v.ontimeupdate=()=>{let k=-1;S.forEach(([t],i)=>{if(v.currentTime>=t)k=i});[...$('scenes').children].forEach((b,i)=>b.setAttribute('aria-current',i===k))};
+v.onended=()=>{$('box').classList.remove('on');v.controls=false;v.load();[...$('scenes').children].forEach(b=>b.removeAttribute('aria-current'))};
+}</script></body></html>
