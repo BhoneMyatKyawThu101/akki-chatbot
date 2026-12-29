@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}a{colo
 nav{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:0 clamp(16px,3vw,44px);padding:14px var(--g);font-size:16px}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{color:var(--yel)}nav .w{margin-right:auto;font-size:23px;font-weight:600;letter-spacing:-.01em}
 nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#07031ae6,#07031a00);height:120px;pointer-events:none}
 #story{height:640vh;position:relative}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#04020f}
-#c{position:absolute;inset:0;width:100%;height:100%}
+#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .28s linear}#c.in{opacity:1}#wake{position:absolute;max-width:none;pointer-events:none}
 #dots{position:absolute;left:calc(var(--g)*.36);top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:3}#dots button{width:28px;height:22px;padding:0;display:flex;align-items:center}#dots button::before{content:"";width:7px;height:2px;border-radius:2px;background:#8f80cc;transition:width .35s,background .35s}#dots [aria-current=true]::before{width:26px;background:var(--yel)}
 .beat{position:absolute;z-index:2;left:var(--g);visibility:hidden}.beat .l{display:inline-block;will-change:transform}.beat .wd{display:inline-block;white-space:nowrap}
 #b0{bottom:12vh;visibility:visible}#b0 h1{font-size:clamp(48px,min(11.4vw,25vh),190px);line-height:.86;letter-spacing:-.045em;font-weight:500}#b0 p{margin:26px 0 24px;font-size:clamp(17px,1.45vw,21px);max-width:30ch}
@@ -36,7 +36,7 @@ nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gr
 @media(max-height:520px) and (min-aspect-ratio:3/2){.beat{bottom:7vh!important}#b0 h1{font-size:22vh}#b0 p,#b3 p{margin:8px 0 12px;max-width:27vw;font-size:16px;line-height:1.4}#b1{top:54%;gap:10px}#b1 h2{font-size:20px}#b1 p{font-size:15px;margin-top:0;line-height:1.4}#b2 .two{margin-top:12px;gap:6px}#b2 p{font-size:15px;line-height:1.4}#cue,#dots{display:none}.beat .go{min-height:44px;padding:0 18px;font-size:16px}.beat .row{flex-wrap:nowrap;gap:8px}}
 </style>
 <nav aria-label="Main"><a class="w" href="#story">Akki</a><a href="#what">What he does</a><a href="#film">Film</a><a href="#hello">Say hello</a></nav>
-<main><section id="story"><div id="stage"><canvas id="c" role="img" aria-label="Akki, a purple robot in a cap, wakes up in front of a glowing ring, turns, winks and waves"></canvas>
+<main><section id="story"><div id="stage"><video id="wake" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video><script>{const k=document.getElementById("wake"),n="frames/wake-"+(innerWidth<=innerHeight?"tall":"wide");k.poster=n+".webp";k.src=n+".mp4"}</script><canvas id="c" role="img" aria-label="Akki, a purple robot in a cap, wakes up in front of a glowing ring, turns, winks and waves"></canvas>
 <div id="dots" role="group" aria-label="Parts of the story"></div>
 <div class="beat" id="b0"><h1 data-l>Meet <br>Akki</h1><p>Your friendly chatbot, living inside the Akkhara Delivery app.</p><div class="row"><button class="go" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>Play the film</button></div></div>
 <div class="beat" id="b1"><div><h2 data-l>Answers right away</h2><p>Type in your own words. No menus to dig through.</p></div><div><h2 data-l>Finds your order</h2><p>He shows the route on a map and how long is left.</p></div><div><h2 data-l>Speaks Burmese and English</h2><p>Day or night, in the language you’re comfortable with.</p></div></div>
@@ -61,35 +61,42 @@ footer{border-top:1px solid #ffffff1f;padding:30px var(--g) 44px;display:grid;gr
 <script src="lenis.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* ---------- the 3D shot: 144 rendered frames. 0-23 plays on load, 24-143 follows the scroll ---------- */
-const FIRST=24,LAST=143,PACK=48,cv=$('c'),cx=cv.getContext('2d'),story=$('story');
-let set='',blobs={},bmp=new Map(),busy=new Set(),shown=-1,intro=calm?FIRST:0,t0=0,pos=FIRST,p=0,ready=false,gen=0;
+/* ---------- the 3D shot. Frames 0-24 are the wake-up, a short 60 fps clip; 24-143 follow the scroll ---------- */
+const FIRST=24,LAST=143,PACK=40,cv=$('c'),cx=cv.getContext('2d'),story=$('story');
+let set='',blobs={},bmp=new Map(),busy=new Set(),shown=-1,intro=calm?FIRST:0,t0=0,failed=false,pos=FIRST,p=0,ready=false,gen=0;
 /* never stop halfway through a blink */const REST={54.5:54,55:54,55.5:54,56:54,56.5:58,57:58,57.5:58,94.5:94,95:94,95.5:94,96:94,96.5:98,97:98,97.5:98,108.5:108,109:110,109.5:110,117.5:117,118:119,118.5:119};
 const pickSet=()=>innerWidth<=innerHeight?'tall':'wide';
-const b64=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:'image/webp'})};
+/* the pictures are unpacked in a worker, so nothing holds up what is on screen */
+const unpack=`const b=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:'image/webp'})};`;
+let hand=null,job=0;const jobs=new Map();try{hand=new Worker(URL.createObjectURL(new Blob([unpack+"onmessage=async e=>{const[n,u]=e.data;try{postMessage([n,(await(await fetch(u)).json()).map(b)])}catch{postMessage([n,null])}}"])));hand.onmessage=e=>{const[n,l]=e.data,f=jobs.get(n);jobs.delete(n);f(l)};hand.onerror=()=>{hand=null;jobs.forEach(f=>f(null));jobs.clear()}}catch{hand=null}
+const slowly=async u=>{const b=new Function(unpack+'return b')(),l=[];for(const s of await(await fetch(u)).json()){l.push(b(s));if(l.length%6===0)await new Promise(r=>setTimeout(r))}return l};
+const pack=async u=>{u=new URL(u,location.href).href;const l=hand&&await new Promise(r=>{jobs.set(++job,r);hand.postMessage([job,u])});return l||slowly(u)};
 async function load(){const s=pickSet();if(s===set)return;set=s;const me=++gen;bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();blobs={};shown=-1;
- for(let k=0;k<3;k++)try{const j=await(await fetch(`frames/${s}-${k}.json`)).json();if(me!==gen)return;j.forEach((f,i)=>blobs[k*PACK+i]=b64(f));$('load').style.transform=`scaleX(${(k+1)/3})`;if(!k){ready=true;t0=t0||performance.now()+150}}catch{if(!k){intro=FIRST;$('stage').style.background='url(img/first.webp) 62% 40%/cover'}}
+ for(let k=0;k<3;k++)try{const l=await pack(`frames/${s}-main-${k}.json`);if(me!==gen)return;l.forEach((f,i)=>blobs[FIRST+k*PACK+i]=f);$('load').style.transform=`scaleX(${(k+1)/3})`;if(!k)ready=true}catch{if(!k){failed=true;intro=FIRST;$('stage').style.background='url(img/first.webp) 62% 40%/cover'}}
  $('load').style.opacity=0;
  /* then the in-between pictures, so slow scrolling is just as smooth */
  if(navigator.connection&&navigator.connection.saveData)return;
- for(let k=0;k<3;k++)try{const j=await(await fetch(`frames/${s}-mid-${k}.json`)).json();if(me!==gen)return;j.forEach((f,i)=>blobs[24.5+k*40+i]=b64(f))}catch{}}
+ for(let k=0;k<3;k++)try{const l=await pack(`frames/${s}-mid-${k}.json`);if(me!==gen)return;l.forEach((f,i)=>blobs[24.5+k*40+i]=f)}catch{}}
 /* pictures come in half steps once they have loaded; decode those just ahead first */
 const NEAR=[0,.5,1,-.5,1.5,2,-1,2.5,3,3.5,4,-1.5,4.5,5,5.5,6,-2,7,8,-3];let dir=1;const near=x=>{const h=Math.round(x*2)/2;return h%1&&!blobs[h]?Math.round(x):h};
-function want(f){for(const n of NEAR){const d=n*dir;const i=f+d;if(blobs[i]&&!bmp.has(i)&&!busy.has(i)&&busy.size<8){busy.add(i);const me=gen;createImageBitmap(blobs[i]).then(b=>{busy.delete(i);if(me!==gen)return b.close();bmp.set(i,b);if(i===near(now()))shown=-1},()=>busy.delete(i))}}
+function want(f){for(const n of NEAR){const d=n*dir;const i=f+d;if(blobs[i]&&!bmp.has(i)&&!busy.has(i)&&busy.size<8){busy.add(i);const me=gen;createImageBitmap(blobs[i]).then(b=>{busy.delete(i);if(me!==gen)return b.close();bmp.set(i,b);if(i===near(Math.max(FIRST,now())))shown=-1},()=>busy.delete(i))}}
  for(const[i,b]of bmp)if(Math.abs(i-f)>11){b.close();bmp.delete(i)}}
 const now=()=>intro<FIRST?intro:pos;
 /* where Akki stands in each part of the shot, so he stays in view and the ring stays clear of the words */
 const KEY=[24,44,70,86,108,122,138,143],MID=[.49,.49,.70,.70,.68,.67,.575,.575],EDGE=[0,0,.09,.09,.03,.02,0,0],at3=(f,a)=>{if(set==='tall')return .5;if(f<=24)return a[0];let i=KEY.findIndex(k=>k>=f);if(i<1)i=1;return a[i-1]+(a[i]-a[i-1])*ease(cl((f-KEY[i-1])/(KEY[i]-KEY[i-1])))};
 function size(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;shown=-1}}
+function frame(f,bw,bh,W,H){const stack=matchMedia('(max-aspect-ratio:3/2)').matches,s=Math.max(W/bw,H*(stack&&set==='wide'?.8:1)/bh),w=bw*s,h=bh*s,left=stack?W/2-w*at3(f,MID):-w*at3(f,EDGE)*cl((1.777-W/H)/.177);return[cl(left,Math.min(0,W-w),0),stack?0:(H-h)*.4,w,h]}
 function draw(f){want(f);let b=bmp.get(f),k=f;for(let d=.5;!b&&d<8;d+=.5){b=bmp.get(f-d)||bmp.get(f+d);k=-2}if(!b||shown===f)return;shown=k;
- const W=cv.width,H=cv.height,stack=matchMedia('(max-aspect-ratio:3/2)').matches,s=Math.max(W/b.width,H*(stack&&set==='wide'?.8:1)/b.height),w=b.width*s,h=b.height*s;cx.imageSmoothingQuality='high';const free=W-w,left=stack?W/2-w*at3(f,MID):-w*at3(f,EDGE)*cl((1.777-W/H)/.177);if(stack&&h<H){cx.fillStyle='#07031a';cx.fillRect(0,h-1,W,H)}
- cx.drawImage(b,cl(left,Math.min(0,free),0),stack?0:(H-h)*.4,w,h)}
+ const W=cv.width,H=cv.height,[x,y,w,h]=frame(f,b.width,b.height,W,H);cx.imageSmoothingQuality='high';if(y+h<H){cx.fillStyle='#07031a';cx.fillRect(0,y+h-1,W,H)}cx.drawImage(b,x,y,w,h)}
+/* the wake-up clip: played by the browser itself, then handed over to the pictures */
+const wk=$('wake');let fit='';function place(){const W=cv.clientWidth,H=cv.clientHeight,k=set+W+'x'+H;if(k===fit)return;fit=k;const[x,y,w,h]=set==='wide'?frame(FIRST,1600,900,W,H):frame(FIRST,720,1280,W,H);wk.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`}
+if(calm)wk.remove();else{const go=()=>{if(t0||intro>=FIRST)return;wk.play().then(()=>{t0=performance.now()-wk.currentTime*1000},()=>{intro=FIRST})};wk.readyState>3?go():wk.addEventListener('canplaythrough',go,{once:true});wk.addEventListener('error',()=>{if(!t0)intro=FIRST});setTimeout(()=>{if(!t0)intro=FIRST},6000)}
 /* ---------- words float in letter by letter ---------- */
 for(const h of document.querySelectorAll('[data-l]')){const t=h.innerHTML;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' '));h.innerHTML=t.split('<br>').map(r=>r.trim().split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l">${c}</span>`).join('')}</span>`).join(' ')).join(' <br>')}
 /* each part of the story: when it comes in and when it leaves, as a share of the scroll */
 const B=[[-1,-.5,.05,.15],[.26,.40,.51,.59],[.62,.72,.80,.87],[.89,.96,2,3]].map((t,i)=>({t,el:$('b'+i),bits:[...$('b'+i).children].flatMap(e=>e.matches('div:not(.row)')?[...e.children]:[e]).map(e=>({e,l:[...e.querySelectorAll('.l')]}))}));
 function words(q){let on=0;B.forEach((b,i)=>{const[a,c,d,e]=b.t,vis=q>a&&q<e;b.el.style.visibility=vis?'visible':'hidden';if(!vis)return;if(q>=(a+c)/2)on=i;
- let into=i?cl((q-a)/(c-a)):intro<FIRST?cl((intro-9)/15):1,out=cl((q-d)/(e-d));if(calm){into=into>.4?1:0;out=out>.6?1:0}
+ let into=i?cl((q-a)/(c-a)):intro<FIRST?cl((intro-8)/16):1,out=cl((q-d)/(e-d));if(calm){into=into>.4?1:0;out=out>.6?1:0}
  b.bits.forEach(({e:x,l},n)=>{const st=n/b.bits.length*.22;if(l.length)l.forEach((s,k)=>{const w=k/Math.max(8,l.length)*.42,u=ease(cl((into-st-w*.6)/.42)),o=ease(cl((out-w*.5)/.6));s.style.opacity=u*(1-o);s.style.transform=`translateY(${((1-u)*.75-o*.55).toFixed(3)}em) rotate(${((1-u)*9).toFixed(2)}deg)`});
  else{const u=ease(cl((into-.25-st)/.45)),o=ease(cl(out/.7));x.style.opacity=u*(1-o);x.style.transform=`translateY(${((1-u)*28-o*36).toFixed(1)}px)`}})});
  [...$('dots').children].forEach((x,i)=>x.setAttribute('aria-current',i===on));$('cue').style.opacity=cl(1-q*18)*(intro<FIRST?0:1)}
@@ -99,9 +106,11 @@ const span=()=>story.offsetHeight-innerHeight,glide=(y,s)=>soft?soft.scrollTo(y,
 /* smooth scrolling (Lenis). Touch screens keep their own, which is already smooth */
 const soft=!calm&&window.Lenis?new Lenis({lerp:.085,wheelMultiplier:.9,anchors:true}):null;
 let last=0;function tick(t){if(soft)soft.raf(t);const dt=Math.min(.05,(t-last)/1000||0);last=t;const y=scrollY-story.offsetTop;if(y<=span()+innerHeight){size();
- if(ready&&intro<FIRST){intro=y>40?FIRST:Math.min(FIRST,Math.max(0,(t-t0)/1000*13))}
- const q=cl(y/span());if(q!==p)dir=q>p?1:-1;p+=(q-p)*(calm?1:1-Math.exp(-dt*(soft?26:12)));if(Math.abs(q-p)<.0002)p=q;pos=FIRST+(LAST-FIRST)*cl(p/.965);if(ready){const f=near(now());draw(p===q&&f>=FIRST&&f in REST?REST[f]:f)}words(p)}requestAnimationFrame(tick)}
-load();addEventListener('resize',load);requestAnimationFrame(tick);
+ place();if(intro<FIRST&&(y>40||t0))intro=y>40?FIRST:Math.min(FIRST,Math.max(0,(t-t0)/1000*12));
+ const q=cl(y/span());if(q!==p)dir=q>p?1:-1;p+=(q-p)*(calm?1:1-Math.exp(-dt*(soft?26:12)));if(Math.abs(q-p)<.0002)p=q;pos=FIRST+(LAST-FIRST)*cl(p/.965);if(ready&&(intro>=FIRST||intro>12)){const f=intro<FIRST?FIRST:near(pos);draw(p===q&&f in REST?REST[f]:f);if(intro>=FIRST&&shown!==-1&&!cv.classList.contains('in')){cv.classList.add('in');setTimeout(()=>wk.remove(),700)}}words(p)}requestAnimationFrame(tick)}
+/* the clip gets the connection to itself first */
+let begun=false;const begin=()=>{if(!begun){begun=true;load()}};set=pickSet();{const s=set;set='';if(calm||wk.readyState>3)begin();else{set=s;wk.addEventListener('canplaythrough',()=>{set='';begin()},{once:true});wk.addEventListener('error',()=>{set='';begin()},{once:true});setTimeout(()=>{if(!begun){set='';begin()}},4000)}}
+addEventListener('resize',()=>begun&&load());requestAnimationFrame(tick);
 /* ---------- the film ---------- */
 const v=$('v'),S=[[0,'He wakes up'],[7.5,'The landing'],[13,'He’s a chatbot'],[16.5,'Inside your app'],[23,'Where is my order?'],[27,'Over Yangon'],[34,'Quick and careful'],[39,'Day or night'],[46,'Hello!']];
 $('scenes').innerHTML=S.map(([t,n],i)=>`<button data-t="${t}" aria-label="Play from: ${n}"><img src="img/s${i}.webp" width="400" height="225" loading="lazy" alt="">${n}</button>`).join('');
